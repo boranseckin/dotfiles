@@ -30,9 +30,6 @@ source $ZSH/oh-my-zsh.sh
 
 export EDITOR="nvim"
 
-alias cat='bat'
-alias grep='rg'
-alias vim="nvim"
 alias ssh="kitten ssh"
 
 alias myip="curl icanhazip.com"
