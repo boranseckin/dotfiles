@@ -28,6 +28,8 @@ vim.lsp.enable({
   'clangd',
   'bashls',
   'qmlls',
+  'pyright',
+  'ruff',
 })
 
 -- keybinds
