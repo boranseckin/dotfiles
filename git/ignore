@@ -2,12 +2,17 @@
 .env
 .vscode/*
 *.log
+__pycache__/*
 
+.agent/*
 .claude
 CLAUDE.md
 GEMINI.md
-SESSION.md
-AGENTS.md
-todo.md
 copilot-instructions.md
 .copilot/*
+
+SESSION.md
+AGENTS.md
+
+TODO.md
+todo.md
