@@ -13,6 +13,8 @@ vim.lsp.enable({
   'rust_analyzer',
   'clangd',
   'bashls',
+  'pyright',
+  'ruff',
 })
 
 -- keybinds
