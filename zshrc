@@ -31,39 +31,16 @@ source $ZSH/oh-my-zsh.sh
 export EDITOR="nvim"
 export PATH="$HOME/.local/bin:$PATH"
 
+export HOMEBREW_NO_ENV_HINTS=true
+
 alias ssh="kitten ssh"
 
 alias myip="curl icanhazip.com"
 alias myip4="curl -4 icanhazip.com"
 alias myip6="curl -6 icanhazip.com"
 
-# GPG
-export GPG_TTY=$(tty)
-
-# Homebrew
-export HOMEBREW_NO_ENV_HINTS=true
-
-# Python
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-
-if command -v pyenv 1>/dev/null 2>&1; then
-  eval "$(pyenv init -)"
-fi
-
-if which pyenv-virtualenv-init > /dev/null; then
-  eval "$(pyenv virtualenv-init -)"
-fi
-
-export PYENV_VIRTUALENV_DISABLE_PROMPT=1
-
 # Rust
-. "$HOME/.cargo/env"
-
-# nvm
-export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # zsh-syntax-highlighting
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
