@@ -30,37 +30,37 @@ source $ZSH/oh-my-zsh.sh
 
 export EDITOR="nvim"
 
-alias cat='bat';
-alias grep='rg';
-alias vim="nvim";
-alias ssh="kitten ssh";
+alias cat='bat'
+alias grep='rg'
+alias vim="nvim"
+alias ssh="kitten ssh"
 
-alias myip="curl icanhazip.com";
-alias myip4="curl -4 icanhazip.com";
-alias myip6="curl -6 icanhazip.com";
+alias myip="curl icanhazip.com"
+alias myip4="curl -4 icanhazip.com"
+alias myip6="curl -6 icanhazip.com"
 
 # GPG
-export GPG_TTY=$(tty);
+export GPG_TTY=$(tty)
 
 # Homebrew
-export HOMEBREW_NO_ENV_HINTS=true;
+export HOMEBREW_NO_ENV_HINTS=true
 
 # Python
-export PYENV_ROOT="$HOME/.pyenv";
-export PATH="$PYENV_ROOT/bin:$PATH";
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
 
 if command -v pyenv 1>/dev/null 2>&1; then
-  eval "$(pyenv init -)";
+  eval "$(pyenv init -)"
 fi
 
 if which pyenv-virtualenv-init > /dev/null; then
-  eval "$(pyenv virtualenv-init -)";
+  eval "$(pyenv virtualenv-init -)"
 fi
 
-export PYENV_VIRTUALENV_DISABLE_PROMPT=1;
+export PYENV_VIRTUALENV_DISABLE_PROMPT=1
 
 # Rust
-. "$HOME/.cargo/env";
+. "$HOME/.cargo/env"
 
 # nvm
 export NVM_DIR="$HOME/.nvm"
