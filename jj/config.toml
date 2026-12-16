@@ -1,0 +1,31 @@
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
+
+[user]
+name = "Boran Seckin"
+email = "boran@boranseckin.com"
+
+[ui]
+default-command = "log"
+# Neovim's bundled difftool (`:h difftool`) for split, diffedit, squash -i and restore -i.
+diff-editor = "nvim-difftool"
+# The instructions file would show up as an added file in the difftool's file list.
+diff-instructions = false
+
+# jj passes two directories: `$right` is editable and becomes the result. Accept with `:wqa`,
+# abort with `:cq` (jj aborts only on a non-zero exit, so a plain `:q` accepts).
+[merge-tools.nvim-difftool]
+program = "nvim"
+edit-args = ["-c", "packadd nvim.difftool", "-d", "$left", "$right"]
+
+# Conflicts (`jj resolve --tool vimdiff`): jj's bundled vimdiff definition, run with Neovim.
+[merge-tools.vimdiff]
+program = "nvim"
+
+[aliases]
+# usage: jj fixdates 'main..net'
+fixdates = ["util", "exec", "--", "bash", "-c", '''
+for c in $(jj log --no-graph -r "$1" --reversed -T 'change_id ++ "\n"'); do
+  ts=$(jj log --no-graph -r "$c" -T 'author.timestamp().format("%Y-%m-%dT%H:%M:%S%:z")')
+  JJ_TIMESTAMP="$ts" jj --quiet metaedit --force-rewrite -r "$c"
+done
+''', "fixdates"]

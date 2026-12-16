@@ -28,6 +28,8 @@ link kitty "$XDG_CONFIG_HOME"/kitty
 link git "$XDG_CONFIG_HOME"/git
 link tmux "$XDG_CONFIG_HOME"/tmux
 link nvim "$XDG_CONFIG_HOME"/nvim
+# Only the file: jj keeps machine-local per-repo state next to it, in jj/repos/.
+link jj/config.toml "$XDG_CONFIG_HOME"/jj/config.toml
 
 # Arch (Hyprland desktop)
 if [[ $OSTYPE == linux* ]]; then
