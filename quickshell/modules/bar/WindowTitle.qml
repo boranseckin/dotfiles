@@ -9,11 +9,21 @@ RowLayout {
 
   property string submap: ""
 
+  // Quickshell keeps `activeToplevel` (and its `activated`) pointing at the last focused window
+  // when focus moves to an empty workspace, so the old title would linger. Hyprland's own
+  // `activewindow` event reports the empty focus correctly, so track the title from it.
+  // The event only arrives on the next focus change, so start from the stale-prone value.
+  property string title: Hyprland.activeToplevel?.title ?? ""
+
   Connections {
     target: Hyprland
     function onRawEvent(event) {
       if (event.name === "submap") {
         root.submap = event.data;
+      } else if (event.name === "activewindow") {
+        // Data is "class,title", or "," when nothing has focus. Titles may contain commas, so
+        // split only at the first one.
+        root.title = event.data.slice(event.data.indexOf(",") + 1);
       }
     }
   }
@@ -30,7 +40,7 @@ RowLayout {
   Text {
     Layout.maximumWidth: 500
     elide: Text.ElideRight
-    text: Hyprland.activeToplevel ? Hyprland.activeToplevel.title : ""
+    text: root.title
     font.family: Modules.Colors.fontFamily
     font.pixelSize: Modules.Colors.fontSize
     color: Modules.Colors.fg
