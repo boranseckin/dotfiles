@@ -10,32 +10,32 @@
 
 [diff]
 	algorithm = histogram
-  colorMoved = plain
-  renames = true
-  mnemonicPrefix = true
+	colorMoved = plain
+	renames = true
+	mnemonicPrefix = true
 
 [fetch]
-  prune = true
-  pruneTags = true
-  all = true
+	prune = true
+	pruneTags = true
+	all = true
 
 [push]
-  autoSetupRemote = true
+	autoSetupRemote = true
 
 [pull]
 	rebase = true
 
 [rebase]
 	autostash = true
-  autoSquash = true
-  updateRefs = true
+	autoSquash = true
+	updateRefs = true
 
 [rerere]
 	enabled = true
-  autoupdate = true
+	autoupdate = true
 
 [merge]
-  conflictStyle = zdiff3
+	conflictStyle = zdiff3
 
 [branch]
 	sort = -committerdate
@@ -44,21 +44,21 @@
 	sort = version:refname
 
 [commit]
-  verbose = true
+	verbose = true
 
 [column]
-  ui = auto
+	ui = auto
 
 [advice]
 	addIgnoredFile = false
 
 [help]
-  autocorrect = prompt
+	autocorrect = prompt
 
 [alias]
-  st = status
+	st = status
 	logs = log --shortstat
-  gpg = log --show-signature
-  tree = log --graph --decorate --abbrev-commit --branches --tags --remotes --date=short --pretty=format:'%C(yellow)%h%Creset-%C(cyan)(%ai%x08%x08%x08%x08%x08%x08) %ar%Creset%C(bold green)%d%Creset %s %Creset %C(cyan)[%cn]%Creset'
+	gpg = log --show-signature
+	tree = log --graph --decorate --abbrev-commit --branches --tags --remotes --date=short --pretty=format:'%C(yellow)%h%Creset-%C(cyan)(%ai%x08%x08%x08%x08%x08%x08) %ar%Creset%C(bold green)%d%Creset %s %Creset %C(cyan)[%cn]%Creset'
 
 # https://blog.gitbutler.com/how-git-core-devs-configure-git/
