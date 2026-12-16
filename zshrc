@@ -6,13 +6,13 @@ ZSH_COMPDUMP="$ZSH/cache/.zcompdump"
 plugins=(
   sudo
   extract
-  macos
   ssh-agent
   eza
   fzf
   jj
   zoxide
 )
+[[ $OSTYPE == darwin* ]] && plugins+=(macos)
 
 export HISTORY_IGNORE="l*|ll*|la*|ls*|eza*|cd|z|z *|vim*|pwd|ps*|man*|tldr*|tldx*|which*|printenv*|kill*|exit|date|* --help|jj"
 setopt HIST_IGNORE_ALL_DUPS
@@ -43,4 +43,9 @@ alias myip6="curl -6 icanhazip.com"
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # zsh-syntax-highlighting
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Installed by the system package manager so it stays updated; must be sourced last.
+for f in /usr/share/zsh/plugins ${HOMEBREW_PREFIX:-/opt/homebrew}/share; do
+  f=$f/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  [[ -r $f ]] && { source $f; break }
+done
+unset f
