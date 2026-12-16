@@ -29,6 +29,7 @@ zstyle :omz:plugins:ssh-agent quiet yes
 source $ZSH/oh-my-zsh.sh
 
 export EDITOR="nvim"
+export PATH="$HOME/.local/bin:$PATH"
 
 alias ssh="kitten ssh"
 
