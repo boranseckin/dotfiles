@@ -67,7 +67,17 @@ end, { desc = "Toggle inline diagnostics" })
 
 -- auto format
 vim.api.nvim_create_autocmd("BufWritePre", {
-  callback = function()
-    vim.lsp.buf.format({ async = false })
+  callback = function(event)
+    -- Skip buffers in diff mode (jj's diff editor and resolve, fugitive's diffs): formatting
+    -- would rewrite the whole file and smuggle unrelated changes into a split or a merge.
+    -- Check every window showing the buffer: during `:wqa` the current window may show another.
+    local in_diff = vim.iter(vim.fn.win_findbuf(event.buf)):any(function(window)
+      return vim.wo[window].diff
+    end)
+    if in_diff then
+      return
+    end
+
+    vim.lsp.buf.format({ bufnr = event.buf, async = false })
   end,
 })
